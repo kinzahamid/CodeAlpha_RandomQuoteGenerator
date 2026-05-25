@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotable - Daily Inspiration Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #faf9f6;
+            --bg-warm: #f5f0e8;
+            --surface: #ffffff;
+            --surface-hover: #f8f6f3;
+            --text: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #8a8a8a;
+            --accent: #b45309;
+            --accent-light: #d97706;
+            --accent-pale: #fef3c7;
+            --border: #e5e0d8;
+            --border-light: #f0ebe3;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+            --radius-sm: 8px;
+            --radius: 16px;
+            --radius-lg: 24px;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Inter', system-ui, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Subtle paper texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23000000' fill-opacity='0.015' fill-rule='evenodd'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .app-header {
+            text-align: center;
+            padding: 50px 0 40px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(180, 83, 9, 0.25);
+            font-size: 28px;
+        }
+
+        .app-header h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .app-header p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            font-weight: 300;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .header-line {
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            margin: 24px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Category Filter */
+        .filter-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .filter-pills {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            padding: 10px 20px;
+            border-radius: 100px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+        }
+
+        .pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .pill.active {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+            box-shadow: var(--shadow);
+        }
+
+        /* Quote Card */
+        .quote-stage {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .quote-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 60px 50px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .quote-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .quote-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--accent));
+            background-size: 200% 100%;
+            animation: gradientFlow 3s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .quote-decoration {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            font-family: var(--font-serif);
+            font-size: 8rem;
+            line-height: 1;
+            color: var(--accent);
+            opacity: 0.08;
+            user-select: none;
+            pointer-events: none;
+            font-weight: 700;
+        }
+
+        .quote-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-text {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            line-height: 1.5;
+            color: var(--text);
+            margin-bottom: 40px;
+            font-weight: 500;
+            min-height: 120px;
+            font-style: italic;
+        }
+
+        .quote-text.typing {
+            border-right: 3px solid var(--accent);
+            animation: cursorBlink 1s step-end infinite;
+            font-style: normal;
+        }
+
+        @keyframes cursorBlink {
+            50% { border-color: transparent; }
+        }
+
+        .quote-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            margin-bottom: 24px;
+            border-radius: 1px;
+        }
+
+        .quote-author-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-portrait {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3);
+        }
+
+        .author-details {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .author-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .quote-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--accent-pale);
+            color: var(--accent);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 28px;
+            border: none;
+            border-radius: var(--radius);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: var(--bg);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(180, 83, 9, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-favorite {
+            background: var(--surface);
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-favorite:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+            transform: translateY(-3px);
+        }
+
+        .btn-favorite.saved {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        /* Favorites Section */
+        .favorites-section {
+            border-top: 1px solid var(--border);
+            padding-top: 50px;
+            margin-bottom: 60px;
+            display: none;
+        }
+
+        .favorites-section.visible {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .section-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title svg {
+            width: 28px;
+            height: 28px;
+            color: var(--accent);
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .favorite-item {
+            background: var(--surface);
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .favorite-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .favorite-quote {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: var(--text);
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .favorite-author {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .favorite-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .remove-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .remove-btn:hover {
+            background: #fef2f2;
+            color: #ef4444;
+        }
+
+        .empty-favorites {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-favorites-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text);
+            color: var(--bg);
+            padding: 16px 28px;
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .toast-success { background: #065f46; color: white; }
+        .toast-success .toast-icon { background: rgba(255,255,255,0.2); }
+        .toast-info { background: var(--text); color: var(--bg); }
+
+        /* Loading */
+        .loading-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 120px;
+        }
+
+        .loading-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: dotBounce 1.4s infinite ease-in-out both;
+        }
+
+        .loading-dot:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-header { padding: 30px 0 30px; }
+            .app-header h1 { font-size: 2.2rem; }
+            .quote-card { padding: 40px 28px; }
+            .quote-text { font-size: 1.5rem; }
+            .quote-decoration { font-size: 5rem; top: 20px; left: 20px; }
+            .favorites-grid { grid-template-columns: 1fr; }
+            .action-bar { gap: 8px; }
+            .btn { padding: 14px 20px; font-size: 0.9rem; }
+            .filter-pills { gap: 8px; }
+            .pill { padding: 8px 16px; font-size: 0.85rem; }
+        }
+
+        @media (max-width: 480px) {
+            .app-header h1 { font-size: 1.8rem; }
+            .quote-card { padding: 32px 20px; }
+            .quote-text { font-size: 1.3rem; min-height: 80px; }
+            .quote-author-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .section-header-row { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* Footer */
+        .app-footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand-mark">❝</div>
+            <h1>Quotable</h1>
+            <p>Discover wisdom from history's greatest minds, one quote at a time</p>
+            <div class="header-line"></div>
+        </header>
+
+        <div class="filter-section animate-in delay-1">
+            <span class="filter-label">Browse by category</span>
+            <div class="filter-pills" id="filterPills">
+                <button class="pill active" data-category="all">All Quotes</button>
+                <button class="pill" data-category="motivation">Motivation</button>
+                <button class="pill" data-category="wisdom">Wisdom</button>
+                <button class="pill" data-category="technology">Technology</button>
+                <button class="pill" data-category="life">Life</button>
+                <button class="pill" data-category="success">Success</button>
+                <button class="pill" data-category="leadership">Leadership</button>
+            </div>
+        </div>
+
+        <div class="quote-stage animate-in delay-2">
+            <div class="quote-card" id="quoteCard">
+                <div class="quote-decoration">"</div>
+                <div class="quote-content">
+                    <div class="quote-text" id="quoteText">
+                        <div class="loading-state">
+                            <div class="loading-dot"></div>
+                            <div class="loading-dot"></div>
+                            <div class="loading-dot"></div>
+                        </div>
+                    </div>
+                    <div class="quote-divider"></div>
+                    <div class="quote-author-row">
+                        <div class="author-portrait" id="authorPortrait">?</div>
+                        <div class="author-details">
+                            <div class="author-name" id="authorName">Loading...</div>
+                            <div class="quote-meta">
+                                <span class="author-title" id="authorTitle">Please wait</span>
+                                <span class="category-tag" id="quoteCategory">General</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-bar animate-in delay-3">
+            <button class="btn btn-primary" onclick="generateQuote()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                New Quote
+            </button>
+            <button class="btn btn-secondary" onclick="copyQuote()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy
+            </button>
+            <button class="btn btn-secondary" onclick="tweetQuote()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                Share
+            </button>
+            <button class="btn btn-favorite" onclick="toggleFavorite()" id="favBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span id="favText">Save</span>
+            </button>
+        </div>
+
+        <div class="favorites-section" id="favoritesSection">
+            <div class="section-header-row">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    Your Saved Quotes
+                </h2>
+                <button class="btn btn-secondary btn-sm" onclick="exportFavorites()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Export
+                </button>
+            </div>
+            <div class="favorites-grid" id="favoritesGrid"></div>
+        </div>
+
+        <footer class="app-footer">
+            <p>Built with care for CodeAlpha Internship • Press Spacebar for a new quote</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast">
+        <div class="toast-icon" id="toastIcon">✓</div>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <script>
+        // Premium Quote Database
+        const quotesDB = [
+            { text: "The only way to do great work is to love what you do. If you haven't found it yet, keep looking. Don't settle.", author: "Steve Jobs", title: "Co-founder, Apple Inc.", category: "motivation" },
+            { text: "Innovation distinguishes between a leader and a follower. The people who are crazy enough to think they can change the world are the ones who do.", author: "Steve Jobs", title: "Co-founder, Apple Inc.", category: "technology" },
+            { text: "Stay hungry, stay foolish. Your work is going to fill a large part of your life, and the only way to be truly satisfied is to do what you believe is great work.", author: "Steve Jobs", title: "Co-founder, Apple Inc.", category: "success" },
+            { text: "The future belongs to those who believe in the beauty of their dreams. The only limit to our realization of tomorrow will be our doubts of today.", author: "Eleanor Roosevelt", title: "Former First Lady, USA", category: "motivation" },
+            { text: "It is during our darkest moments that we must focus to see the light. No one can make you feel inferior without your consent.", author: "Eleanor Roosevelt", title: "Former First Lady, USA", category: "wisdom" },
+            { text: "The only impossible journey is the one you never begin. Setting goals is the first step in turning the invisible into the visible.", author: "Tony Robbins", title: "Author & Life Coach", category: "life" },
+            { text: "Life is what happens when you're busy making other plans. Time you enjoy wasting is not wasted time.", author: "John Lennon", title: "Musician & Peace Activist", category: "life" },
+            { text: "The greatest glory in living lies not in never falling, but in rising every time we fall. It always seems impossible until it's done.", author: "Nelson Mandela", title: "Former President, South Africa", category: "success" },
+            { text: "The way to get started is to quit talking and begin doing. All our dreams can come true if we have the courage to pursue them.", author: "Walt Disney", title: "Founder, The Walt Disney Company", category: "motivation" },
+            { text: "Your time is limited, so don't waste it living someone else's life. Have the courage to follow your heart and intuition.", author: "Steve Jobs", title: "Co-founder, Apple Inc.", category: "life" },
+            { text: "If life were predictable it would cease to be life, and be without flavor. In the end, it's not the years in your life that count, but the life in your years.", author: "Eleanor Roosevelt", title: "Former First Lady, USA", category: "life" },
+            { text: "Spread love everywhere you go. Let no one ever come to you without leaving happier. Peace begins with a smile.", author: "Mother Teresa", title: "Nobel Peace Prize Laureate", category: "wisdom" },
+            { text: "When you reach the end of your rope, tie a knot in it and hang on. The world breaks everyone, and afterward, many are strong at the broken places.", author: "Franklin D. Roosevelt", title: "32nd U.S. President", category: "motivation" },
+            { text: "Always remember that you are absolutely unique. Just like everyone else. The privilege of a lifetime is being who you are.", author: "Margaret Mead", title: "Cultural Anthropologist", category: "wisdom" },
+            { text: "Don't judge each day by the harvest you reap but by the seeds that you plant. The best preparation for tomorrow is doing your best today.", author: "Robert Louis Stevenson", title: "Novelist & Poet", category: "wisdom" },
+            { text: "The best and most beautiful things in the world cannot be seen or even touched — they must be felt with the heart. Where there is love there is life.", author: "Helen Keller", title: "Author & Activist", category: "life" },
+            { text: "It is never too late to be what you might have been. Do not go where the path may lead, go instead where there is no path and leave a trail.", author: "George Eliot", title: "Novelist", category: "motivation" },
+            { text: "Tell me and I forget. Teach me and I remember. Involve me and I learn. An investment in knowledge pays the best interest.", author: "Benjamin Franklin", title: "Founding Father, USA", category: "wisdom" },
+            { text: "Success is not final, failure is not fatal: it is the courage to continue that counts. Success consists of going from failure to failure without loss of enthusiasm.", author: "Winston Churchill", title: "Former Prime Minister, UK", category: "success" },
+            { text: "You miss 100% of the shots you don't take. I've failed over and over again in my life. And that is why I succeed.", author: "Wayne Gretzky", title: "Hockey Legend", category: "success" },
+            { text: "Whether you think you can or you think you can't, you're right. Quality means doing it right when no one is looking.", author: "Henry Ford", title: "Founder, Ford Motor Company", category: "motivation" },
+            { text: "I have not failed. I've just found 10,000 ways that won't work. Genius is one percent inspiration and ninety-nine percent perspiration.", author: "Thomas Edison", title: "Inventor & Businessman", category: "technology" },
+            { text: "Do not go where the path may lead, go instead where there is no path and leave a trail. Believe you can and you're halfway there.", author: "Ralph Waldo Emerson", title: "Philosopher & Poet", category: "wisdom" },
+            { text: "In the middle of difficulty lies opportunity. The important thing is not to stop questioning. Curiosity has its own reason for existing.", author: "Albert Einstein", title: "Theoretical Physicist", category: "wisdom" },
+            { text: "Simplicity is the ultimate sophistication. Design is not just what it looks like and feels like. Design is how it works.", author: "Leonardo da Vinci", title: "Polymath & Artist", category: "technology" },
+            { text: "Code is like humor. When you have to explain it, it's bad. Any fool can write code that a computer can understand. Good programmers write code that humans can understand.", author: "Cory House", title: "Software Architect", category: "technology" },
+            { text: "First, solve the problem. Then, write the code. Talk is cheap. Show me the code. Software is eating the world.", author: "John Johnson", title: "Computer Scientist", category: "technology" },
+            { text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. Clean code always looks like it was written by someone who cares.", author: "Martin Fowler", title: "Software Developer", category: "technology" },
+            { text: "Experience is the name everyone gives to their mistakes. To live is the rarest thing in the world. Most people exist, that is all.", author: "Oscar Wilde", title: "Playwright & Novelist", category: "wisdom" },
+            { text: "Knowledge is power. The only true wisdom is in knowing you know nothing. An unexamined life is not worth living.", author: "Francis Bacon", title: "Philosopher & Statesman", category: "wisdom" },
+            { text: "Act as if what you do makes a difference. It does. Happiness is not something ready-made. It comes from your own actions.", author: "William James", title: "Philosopher & Psychologist", category: "motivation" },
+            { text: "Success usually comes to those who are too busy to be looking for it. The secret of getting ahead is getting started.", author: "Henry David Thoreau", title: "Philosopher & Poet", category: "success" },
+            { text: "Don't watch the clock; do what it does. Keep going. Perseverance is not a long race; it is many short races one after the other.", author: "Sam Levenson", title: "Humorist & Writer", category: "success" },
+            { text: "Everything you've ever wanted is on the other side of fear. Courage is resistance to fear, mastery of fear—not absence of fear.", author: "George Addair", title: "Real Estate Developer", category: "motivation" },
+            { text: "Opportunities don't happen. You create them. The harder I work, the luckier I get. Success is walking from failure to failure with no loss of enthusiasm.", author: "Chris Grosser", title: "Entrepreneur", category: "success" },
+            { text: "Dream big and dare to fail. A ship in harbor is safe, but that is not what ships are built for. Leap, and the net will appear.", author: "Norman Vaughan", title: "Explorer", category: "motivation" },
+            { text: "If you can dream it, you can do it. All our dreams can come true, if we have the courage to pursue them. Laughter is timeless, imagination has no age.", author: "Walt Disney", title: "Founder, The Walt Disney Company", category: "motivation" },
+            { text: "A leader is one who knows the way, goes the way, and shows the way. The greatest leader is not necessarily one who does the greatest things, but one who gets people to do the greatest things.", author: "John C. Maxwell", title: "Leadership Expert", category: "leadership" },
+            { text: "Leadership is not about being in charge. It is about taking care of those in your charge. A true leader has the confidence to stand alone.", author: "Simon Sinek", title: "Author & Speaker", category: "leadership" },
+            { text: "The greatest leader is not necessarily one who does the greatest things. He is one that gets people to do the greatest things. Leadership is influence.", author: "Ronald Reagan", title: "40th U.S. President", category: "leadership" },
+            { text: "Before you are a leader, success is all about growing yourself. When you become a leader, success is all about growing others.", author: "Jack Welch", title: "Former CEO, General Electric", category: "leadership" },
+            { text: "The function of leadership is to produce more leaders, not more followers. A leader is a dealer in hope.", author: "Ralph Nader", title: "Political Activist", category: "leadership" },
+            { text: "The best way to predict the future is to invent it. Technology is anything that wasn't around when you were born.", author: "Alan Kay", title: "Computer Scientist", category: "technology" },
+            { text: "Software is eating the world, but AI is going to eat software. The advance of technology is based on making it fit in so that you don't really even notice it.", author: "Jensen Huang", title: "CEO, NVIDIA", category: "technology" },
+            { text: "Data is the new oil. It's valuable, but if unrefined it cannot really be used. Information is the oil of the 21st century.", author: "Clive Humby", title: "Mathematician", category: "technology" }
+        ];
+
+        let currentQuote = null;
+        let currentCategory = 'all';
+        let favorites = JSON.parse(localStorage.getItem('quotable_favorites')) || [];
+        let isTyping = false;
+
+        const quoteText = document.getElementById('quoteText');
+        const authorName = document.getElementById('authorName');
+        const authorTitle = document.getElementById('authorTitle');
+        const authorPortrait = document.getElementById('authorPortrait');
+        const quoteCategory = document.getElementById('quoteCategory');
+        const favBtn = document.getElementById('favBtn');
+        const favText = document.getElementById('favText');
+
+        function init() {
+            setupFilters();
+            generateQuote();
+            renderFavorites();
+        }
+
+        function setupFilters() {
+            document.querySelectorAll('.pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+                    currentCategory = pill.dataset.category;
+                    generateQuote();
+                });
+            });
+        }
+
+        function getFilteredQuotes() {
+            if (currentCategory === 'all') return quotesDB;
+            return quotesDB.filter(q => q.category === currentCategory);
+        }
+
+        function generateQuote() {
+            if (isTyping) return;
+
+            const filtered = getFilteredQuotes();
+            if (filtered.length === 0) {
+                quoteText.textContent = "No quotes available in this category.";
+                return;
+            }
+
+            let newQuote;
+            do {
+                newQuote = filtered[Math.floor(Math.random() * filtered.length)];
+            } while (filtered.length > 1 && currentQuote && newQuote.text === currentQuote.text);
+
+            currentQuote = newQuote;
+            isTyping = true;
+
+            // Fade out
+            quoteText.style.opacity = '0';
+            quoteText.style.transform = 'translateY(10px)';
+
+            setTimeout(() => {
+                typewriterEffect(newQuote.text, () => {
+                    authorName.textContent = newQuote.author;
+                    authorTitle.textContent = newQuote.title;
+                    authorPortrait.textContent = newQuote.author.charAt(0);
+                    quoteCategory.textContent = newQuote.category;
+
+                    updateFavoriteButton();
+
+                    // Fade in
+                    quoteText.style.opacity = '1';
+                    quoteText.style.transform = 'translateY(0)';
+                    isTyping = false;
+                });
+            }, 300);
+        }
+
+        function typewriterEffect(text, callback) {
+            quoteText.innerHTML = '';
+            quoteText.classList.add('typing');
+            let i = 0;
+
+            function type() {
+                if (i < text.length) {
+                    quoteText.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, 25);
+                } else {
+                    quoteText.classList.remove('typing');
+                    if (callback) callback();
+                }
+            }
+
+            type();
+        }
+
+        function copyQuote() {
+            if (!currentQuote) return;
+            const text = `"${currentQuote.text}" — ${currentQuote.author}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied to clipboard!', 'success');
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                showToast('Copied to clipboard!', 'success');
+            });
+        }
+
+        function tweetQuote() {
+            if (!currentQuote) return;
+            const text = encodeURIComponent(`"${currentQuote.text}" — ${currentQuote.author}`);
+            window.open(`https://twitter.com/intent/tweet?text=${text}&hashtags=quotes,inspiration`, '_blank');
+        }
+
+        function toggleFavorite() {
+            if (!currentQuote || isTyping) return;
+
+            const index = favorites.findIndex(f => f.text === currentQuote.text);
+            if (index === -1) {
+                favorites.push({
+                    ...currentQuote,
+                    savedAt: new Date().toISOString()
+                });
+                showToast('Added to your collection!', 'success');
+            } else {
+                favorites.splice(index, 1);
+                showToast('Removed from collection');
+            }
+
+            localStorage.setItem('quotable_favorites', JSON.stringify(favorites));
+            updateFavoriteButton();
+            renderFavorites();
+        }
+
+        function updateFavoriteButton() {
+            const isFav = favorites.some(f => f.text === currentQuote?.text);
+            favText.textContent = isFav ? 'Saved' : 'Save';
+            favBtn.classList.toggle('saved', isFav);
+        }
+
+        function renderFavorites() {
+            const section = document.getElementById('favoritesSection');
+            const grid = document.getElementById('favoritesGrid');
+
+            if (favorites.length === 0) {
+                section.classList.remove('visible');
+                return;
+            }
+
+            section.classList.add('visible');
+            grid.innerHTML = favorites.map((fav, idx) => `
+                <div class="favorite-item" onclick="loadFavorite(${idx})">
+                    <div class="favorite-quote">"${escapeHtml(fav.text)}"</div>
+                    <div class="favorite-author">— ${escapeHtml(fav.author)}</div>
+                    <div class="favorite-meta">
+                        <span class="category-tag">${fav.category}</span>
+                        <button class="remove-btn" onclick="event.stopPropagation(); removeFavorite(${idx})" title="Remove">×</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadFavorite(index) {
+            const fav = favorites[index];
+            currentQuote = fav;
+
+            quoteText.style.opacity = '0';
+            setTimeout(() => {
+                quoteText.textContent = fav.text;
+                quoteText.style.opacity = '1';
+                authorName.textContent = fav.author;
+                authorTitle.textContent = fav.title;
+                authorPortrait.textContent = fav.author.charAt(0);
+                quoteCategory.textContent = fav.category;
+                updateFavoriteButton();
+            }, 300);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function removeFavorite(index) {
+            favorites.splice(index, 1);
+            localStorage.setItem('quotable_favorites', JSON.stringify(favorites));
+            renderFavorites();
+            updateFavoriteButton();
+            showToast('Removed from collection');
+        }
+
+        function exportFavorites() {
+            if (favorites.length === 0) {
+                showToast('No favorites to export');
+                return;
+            }
+            const data = JSON.stringify(favorites, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `quotable-favorites-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Favorites exported!', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.textContent = message;
+            toast.className = `toast toast-${type}`;
+            toastIcon.textContent = type === 'success' ? '✓' : 'i';
+
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            if (e.code === 'Space' && !isTyping) {
+                e.preventDefault();
+                generateQuote();
+            }
+        });
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>
